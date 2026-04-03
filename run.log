@@ -1,0 +1,42 @@
+2026-04-03 11:35:40,989 - INFO - Starting MLOps pipeline
+2026-04-03 11:35:40,989 - INFO - Loading config from config.yaml
+2026-04-03 11:35:40,992 - INFO - Config loaded: seed=42, window=5, version=v1.0.0
+2026-04-03 11:35:40,992 - INFO - Loading data from data.csv
+2026-04-03 11:35:41,076 - INFO - Data loaded: 10000 rows
+2026-04-03 11:35:41,076 - INFO - Computing rolling mean with window=5
+2026-04-03 11:35:41,095 - INFO - Signal generation complete
+2026-04-03 11:35:41,099 - INFO - Metrics: rows_processed=10000, signal_rate=0.5030, latency_ms=107
+2026-04-03 11:35:41,100 - INFO - Output written to metrics.json
+2026-04-03 11:35:41,103 - INFO - Pipeline completed successfully
+2026-04-03 11:40:47,151 - INFO - Starting MLOps pipeline
+2026-04-03 11:40:47,151 - INFO - Loading config from config.yaml
+2026-04-03 11:40:47,151 - INFO - Config loaded: seed=42, window=5, version=v1.0.0
+2026-04-03 11:40:47,151 - INFO - Loading data from data.csv
+2026-04-03 11:40:47,179 - ERROR - Pipeline failed: Column 'close' not found in input file
+2026-04-03 11:40:47,179 - INFO - Output written to metrics.json
+2026-04-03 11:41:25,858 - INFO - Starting MLOps pipeline
+2026-04-03 11:41:25,858 - INFO - Loading config from config.yaml
+2026-04-03 11:41:25,858 - INFO - Config loaded: seed=42, window=5, version=v1.0.0
+2026-04-03 11:41:25,858 - INFO - Loading data from data.csv
+2026-04-03 11:41:25,883 - ERROR - Pipeline failed: Column 'close' not found in input file
+2026-04-03 11:41:25,883 - INFO - Output written to metrics.json
+2026-04-03 11:43:49,480 - INFO - Starting MLOps pipeline
+2026-04-03 11:43:49,480 - INFO - Loading config from config.yaml
+2026-04-03 11:43:49,480 - INFO - Config loaded: seed=42, window=5, version=v1.0.0
+2026-04-03 11:43:49,480 - INFO - Loading data from data.csv
+2026-04-03 11:43:49,520 - INFO - Data loaded: 10000 rows
+2026-04-03 11:43:49,520 - INFO - Computing rolling mean with window=5
+2026-04-03 11:43:49,520 - INFO - Signal generation complete
+2026-04-03 11:43:49,528 - INFO - Metrics: rows_processed=10000, signal_rate=0.5030, latency_ms=47
+2026-04-03 11:43:49,530 - INFO - Output written to metrics.json
+2026-04-03 11:43:49,530 - INFO - Pipeline completed successfully
+2026-04-03 11:46:03,123 - INFO - Starting MLOps pipeline
+2026-04-03 11:46:03,123 - INFO - Loading config from config.yaml
+2026-04-03 11:46:03,123 - INFO - Config loaded: seed=42, window=5, version=v1.0.0
+2026-04-03 11:46:03,130 - INFO - Loading data from data.csv
+2026-04-03 11:46:03,171 - INFO - Data loaded: 10000 rows
+2026-04-03 11:46:03,171 - INFO - Computing rolling mean with window=5
+2026-04-03 11:46:03,171 - INFO - Signal generation complete
+2026-04-03 11:46:03,171 - INFO - Metrics: rows_processed=10000, signal_rate=0.5030, latency_ms=47
+2026-04-03 11:46:03,181 - INFO - Output written to metrics.json
+2026-04-03 11:46:03,181 - INFO - Pipeline completed successfully
