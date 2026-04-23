@@ -1,61 +1,87 @@
-# MLOps Batch Job - Trading Signal Pipeline
+# 🚀 MLOps Trading Signal Pipeline
 
-Production-ready MLOps pipeline demonstrating reproducibility, observability, and deployment readiness.
+A production-ready **batch MLOps pipeline** that generates trading signals from market data.
+Designed to demonstrate **reproducibility, observability, and deployment readiness**.
 
-## Features
+---
 
-- Deterministic runs via config + seed
-- Comprehensive logging and structured metrics
-- Docker-ready for one-command deployment
-- Robust error handling and validation
+## ✨ Key Features
 
-## Local Run Instructions
+* 🔁 **Deterministic runs** using config + random seed
+* 📊 **Structured metrics & logging** for observability
+* 🐳 **Docker support** for one-command execution
+* ⚠️ **Robust error handling** with clear failure reports
 
-### Prerequisites
+---
 
-```bash
+## 📁 Project Structure
+
+```
+.
+├── run.py            # Main pipeline script
+├── config.yaml       # Configuration file
+├── data.csv          # Sample dataset
+├── requirements.txt  # Dependencies
+├── Dockerfile        # Container setup
+├── metrics.json      # Output metrics (generated)
+├── run.log           # Logs (generated)
+```
+
+---
+
+## ⚙️ How to Run Locally
+
+### 1. Install dependencies
+
+```
 pip install -r requirements.txt
 ```
 
-### Run Pipeline
+### 2. Run the pipeline
 
-```bash
+```
 python run.py --input data.csv --config config.yaml --output metrics.json --log-file run.log
 ```
 
-## Docker Instructions
+---
 
-### Build Image
+## 🐳 Run with Docker
 
-```bash
-docker build -t mlops-task .
+### Build image
+
+```
+docker build -t mlops-pipeline .
 ```
 
-### Run Container
+### Run container
 
-```bash
-docker run --rm mlops-task
+```
+docker run --rm mlops-pipeline
 ```
 
-The container will:
-- Process the data pipeline
-- Generate metrics.json and run.log
-- Print final metrics to stdout
-- Exit with code 0 on success, non-zero on failure
+👉 This will:
 
-## Configuration
+* Process the dataset
+* Generate `metrics.json` and `run.log`
+* Print results to the console
 
-Edit `config.yaml` to customize:
+---
+
+## ⚙️ Configuration
+
+Edit `config.yaml`:
 
 ```yaml
-seed: 42          # Random seed for reproducibility
-window: 5         # Rolling window size
-version: "v1.0.0" # Pipeline version
+seed: 42
+window: 5
+version: "v1.0.0"
 ```
 
-## Example Output
+---
 
-### Success Metrics (metrics.json)
+## 📊 Output Example
+
+### ✅ Success
 
 ```json
 {
@@ -69,56 +95,60 @@ version: "v1.0.0" # Pipeline version
 }
 ```
 
-### Error Metrics (on failure)
+### ❌ Error
 
 ```json
 {
   "version": "v1.0.0",
   "status": "error",
-  "error_message": "Column 'close' not found in input file"
+  "error_message": "Column 'close' not found"
 }
 ```
 
-### Sample Log Output (run.log)
+---
 
-```
-2026-04-03 11:35:40,989 - INFO - Starting MLOps pipeline
-2026-04-03 11:35:40,989 - INFO - Loading config from config.yaml
-2026-04-03 11:35:40,992 - INFO - Config loaded: seed=42, window=5, version=v1.0.0
-2026-04-03 11:35:40,992 - INFO - Loading data from data.csv
-2026-04-03 11:35:41,076 - INFO - Data loaded: 10000 rows
-2026-04-03 11:35:41,076 - INFO - Computing rolling mean with window=5
-2026-04-03 11:35:41,095 - INFO - Signal generation complete
-2026-04-03 11:35:41,099 - INFO - Metrics: rows_processed=10000, signal_rate=0.5030, latency_ms=107
-2026-04-03 11:35:41,100 - INFO - Output written to metrics.json
-2026-04-03 11:35:41,103 - INFO - Pipeline completed successfully
-```
+## 🧠 Pipeline Overview
 
-## Pipeline Logic
+1. **Load Config** → validate parameters
+2. **Set Seed** → ensure reproducibility
+3. **Load Data** → validate dataset
+4. **Rolling Mean** → compute moving average
+5. **Signal Generation** →
 
-1. **Load Config**: Parse YAML, validate required fields (seed, window, version)
-2. **Set Seed**: Ensure deterministic behavior with numpy.random.seed()
-3. **Load Data**: Read CSV, validate file exists, non-empty, contains 'close' column
-4. **Rolling Mean**: Compute rolling mean on 'close' using configured window (NaN values preserved for first window-1 rows)
-5. **Signal Generation**: Binary signal = 1 if close > rolling_mean, else 0 (vectorized operation)
-6. **Metrics**: Compute rows_processed, signal_rate (mean of signal), latency_ms
-7. **Output**: Write structured JSON + detailed logs
+   ```
+   signal = 1 if close > rolling_mean else 0
+   ```
+6. **Metrics Calculation** → performance tracking
+7. **Output** → save JSON + logs
 
-## Error Handling
+---
 
-The pipeline handles:
-- Missing or invalid input files
-- Empty datasets
-- Missing required columns
-- Invalid config structure
-- All exceptions logged and reported in metrics.json
+## ⚠️ Error Handling
 
-## Files
+Handles:
 
-- `run.py` - Main pipeline script
-- `config.yaml` - Configuration file
-- `data.csv` - Sample OHLCV dataset (10,000 rows)
-- `requirements.txt` - Python dependencies
-- `Dockerfile` - Container definition
-- `metrics.json` - Sample successful output
-- `run.log` - Sample log output
+* Missing files
+* Empty datasets
+* Invalid configs
+* Missing columns
+
+All errors are:
+
+* Logged in `run.log`
+* Returned in `metrics.json`
+
+---
+
+## 💡 Why This Project?
+
+This project demonstrates:
+
+* Real-world **MLOps practices**
+* Clean, production-style pipeline design
+* Readiness for **scaling and deployment**
+
+---
+
+
+---
+
